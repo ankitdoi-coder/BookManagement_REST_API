@@ -3,6 +3,7 @@ package in.lakshay.service.impl;
 import java.util.List;
 import java.util.Optional;
 
+import in.lakshay.share.BookNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -18,43 +19,38 @@ public class BookServiceImpl implements IBookService{
 	
 	@Override
 	public Long createBook(Book book) {
-		// TODO Auto-generated method stub
 		book=repo.save(book);
 		return book.getId();
 	}
 
 	@Override
 	public Book findOneBook(Long id) {
-		// TODO Auto-generated method stub
 		Optional<Book> opt=repo.findById(id);
 		if(opt.isPresent())
 			return opt.get();
 		else
-			throw new RuntimeException("book '"+id+"' does not exist");
+			throw new BookNotFoundException("book '" + id + "' does not exist");
 	}
 
 	@Override
 	public void deleteOneBook(Long id) {
-		// TODO Auto-generated method stub
 		repo.delete(findOneBook(id));
 		
 	}
 
 	@Override
 	public void updateBook(Book book) {
-		// TODO Auto-generated method stub
 		Long id=book.getId();
 		if(id!=null && repo.existsById(id)) {
 			repo.save(book);
 		}else {
-			throw new RuntimeException("book '"+id+"' does not exist");
+			throw new BookNotFoundException("book '" + id + "' does not exist");
 		}
 		
 	}
 
 	@Override
 	public List<Book> findBooks() {
-		// TODO Auto-generated method stub
 		return repo.findAll();
 	}
 
